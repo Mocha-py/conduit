@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <meta charset="UTF-8">
+    <title>Conduit</title>
+    <link rel="stylesheet" href="../../node_modules/xterm/css/xterm.css">
+    <script src="../../node_modules/xterm/lib/xterm.js"></script>
+    <script src="../../node_modules/xterm-addon-fit/lib/xterm-addon-fit.js"></script>
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+    <div id="titlebar">
+        <div id="titlebar-title">Conduit</div>
+        <div id="titlebar-controls">
+            <button id="btn-minimize">─</button>
+            <button id="btn-maximize">□</button>
+            <button id="btn-close">✕</button>
+        </div>
+    </div>
+    <div id="app">
+        <div id="sidebar">
+            <h2>Connections</h2>
+            <div id="connections"></div>
+            <button id="add-btn">+ Add Connection</button>
+            <div id="add-form" style="display:none; flex-direction:column; gap:6px;">
+                <input id="f-name" placeholder="Name" />
+                <input id="f-host" placeholder="Host" />
+                <input id="f-port" placeholder="Port" value="22" />
+                <input id="f-user" placeholder="Username" />
+                <input id="f-pass" placeholder="Password" type="password" />
+                <button id="save-btn">Save</button>
+            </div>
+            <div id="sidebar-bottom">
+                <button id="btn-effects">✦ Effects</button>
+                <div id="copyright">© 2026 mochaweb.co.uk</div>
+            </div>
+        </div>
+        <div id="main">
+            <div id="tab-bar"></div>
+            <div id="terminal-container">
+                <div id="terminal"></div>
+                <div id="empty-state">
+                    <div id="empty-state-icon">⌨</div>
+                    <div id="empty-state-title">No sessions open</div>
+                    <div id="empty-state-sub">Select a connection and click Terminal or Files</div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <script src="renderer.js"></script>
+</body>
+
+</html>
